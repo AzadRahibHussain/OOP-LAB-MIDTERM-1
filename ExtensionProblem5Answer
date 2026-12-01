@@ -1,1 +1,39 @@
+Corrected logical issues/errors in Problem4's code:
 
+1. When we want every object to print completely, without polymorphism,
+we statically bind the objects to their types in compile time.
+So, when a object is used to call a member function, it calls the function defined in its own class.
+
+Fixed code: 
+
+int main(){
+    Name* nameArr[1]{ new Name{"Certified", 'F', "Programmer"} };
+    TitledName* titledArr[1]{ new TitledName{"Mr.", "Certified", 'F', "Programmer"} };
+    FullName* fullArr[1]{ new FullName{"Mr.", "Certified", 'F', "Programmer", "Failed"} };
+    
+    nameArr[0]->print(); 
+    titledArr[0]->print();
+    fullArr[0]->print();   
+    
+    return 0;
+}
+
+2. Delete dynamically allocated object(s) on the heap using their pointers to prevent memory leaks.
+
+Fixed code:
+
+int main() {
+    Name* nameArr[1]{ new Name{"Certified", 'F', "Programmer"} };
+    TitledName* titledArr[1]{ new TitledName{"Mr.", "Certified", 'F', "Programmer"} };
+    FullName* fullArr[1]{ new FullName{"Mr.", "Certified", 'F', "Programmer", "Failed"} };
+
+    nameArr[0]->print();
+    titledArr[0]->print();
+    fullArr[0]->print();  
+
+    delete fullArr[0];
+    delete titledArr[0];
+    delete nameArr[0];
+
+    return 0;
+}
