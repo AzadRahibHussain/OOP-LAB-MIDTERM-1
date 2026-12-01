@@ -1,1 +1,31 @@
+Required Lines Before Main:
+#include<iostream>
+#include "name.h"
+#include "TitledName.h"
+#include "FullName.h"
+using namespace std;
 
+Given Code:
+int main(){
+Name* nameArray[3];
+nameArray[0]= new Name {"Certified", 'F', "Programmer"};
+nameArray[1]=new TitledName {"Mr.","Certified", 'F', "Programmer"};
+nameArray[2]=new FullName {"Mr.","Certified", 'F', "Programmer", "Failed"};
+for(int i{0}; i<3; i++){
+    nameArray[i]->print();
+}
+    return 0;
+}
+
+Behaviour:
+Specifically speaking, the line nameArray[i]->print();
+has static binding (non-polymorphic behaviour).
+Because  nameArray[i] is of type pointer to Name object,
+no matter even it points to any derived class object, it derefrences
+to Name (Base class) class's section in larger derived object.
+So,  nameArray[i]->print(); only prints the Name class data members for each element of nameArray.
+
+OUTPUT:
+Certified F Programmer Certified F Programmer Certified F Programmer 
+
+Note: Output displays on single line because no newline or endl statement exists in our code.
